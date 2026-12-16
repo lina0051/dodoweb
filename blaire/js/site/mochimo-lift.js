@@ -1,0 +1,2 @@
+(function(){function lift(){var mv=document.querySelector('.main__visual.mo-wide');if(!mv)return;mv.style.marginTop='0px';var t=mv.getBoundingClientRect().top+window.scrollY;mv.style.marginTop=(-t)+'px';}
+if(document.readyState!=='loading')lift();else document.addEventListener('DOMContentLoaded',lift);window.addEventListener('load',lift);var r;window.addEventListener('resize',function(){clearTimeout(r);r=setTimeout(lift,150);});})();

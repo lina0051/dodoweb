@@ -1,0 +1,6 @@
+/* blaire 아임웹 코드 위젯용: 방문 화면에서 아임웹 기본 요소를 가리고 원래 페이지처럼 보이게 */
+html.bl-live body{margin:0 !important;background:#fff;}  /* body 좌우 여백(50px·모바일 16px)은 사이트 CSS 것을 그대로 씀 */
+html.bl-live body > *:not(#bl-imweb):not(script):not(style):not(link):not(#local-notice):not(#bl-demo):not(dialog){display:none !important;}
+#bl-imweb{display:block;width:100%;}
+/* 아임웹 기본 글자 설정(줄 간격·색 등)이 물려 내려오지 않게 원래 페이지 body 값으로 고정 */
+#bl-imweb{line-height:1.2;color:#000;font-size:16px;font-weight:400;letter-spacing:-0.4px;word-break:keep-all;text-align:left;font-family:'Red Hat Display',Pretendard,sans-serif;}

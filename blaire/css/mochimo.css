@@ -1,0 +1,67 @@
+/* blaire 스타일 — 원본(콤미니) 디자인 규칙 그대로, 프라이머리 색만 하늘색
+   원본 규칙: 프라이머리 = 강조 바탕(칩·탭·버튼), 글자·로고·선 = --color-neutral-9(#0A0A0A), 배경 = 원본 그대로 */
+:root{--color-primary:#C9E0F4;}
+/* 로고 */
+/* 푸터 로고: 원본 콤미니 크기 그대로(PC 높이 30px 오른쪽 정렬, 모바일 최대 폭 130px) — 예전 700px 확대 규칙 삭제 (사용자 요청 2026-12-16) */
+/* 머리글 로고: 작게 */
+#header .header__logo img,.header__logo img{width:80px !important;height:auto !important;}  /* 헤더 로고 폭 80px, PC·모바일 공통 (사용자 지정 2026-12-16) */
+/* 제형 큰 배너 1번(젖은 머리 사진)은 흰 글자 */
+.main__grid-banner .banner:first-child .text-content,.main__grid-banner .banner:first-child .text-content h3,.main__grid-banner .banner:first-child .text-content p{color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.25);}
+.main__grid-banner .banner:first-child .main__btn{border-color:#fff;color:#fff;}
+
+/* 메인 배너: 화면 전체 폭 와이드, 한 장씩. 테마 스크립트가 .text-content 글자를 평문으로 바꿔서 별도 class(mo-hero-text) 사용 */
+.main__visual.mo-wide{margin-inline:calc(-1 * var(--size-wrap-padding));min-height:0 !important;position:relative;}
+.main__visual.mo-wide .swiper{visibility:visible !important;animation:none !important;}
+.main__visual.mo-wide .swiper-slide > a{position:relative;display:block;border-radius:0;}
+/* PC: 화면 꽉 차게(풀스크린) */
+.main__visual.mo-wide .swiper-slide > a > figure > img{display:block;width:100%;height:100vh;height:100svh;min-height:560px;object-fit:cover;object-position:50% 55%;}
+.main__visual .mo-hero-text{position:absolute;z-index:2;left:calc(var(--size-wrap-padding) + 40px);right:auto;top:auto;bottom:7%;transform:none;width:min(400px,28vw);color:var(--color-neutral-9);text-align:left;
+  opacity:0;transition:opacity .6s ease;}
+.main__visual .swiper-slide-active .mo-hero-text,.main__visual .swiper-slide:only-child .mo-hero-text{opacity:1;}
+/* 글자: 원본 메인 배너(.text-content) 규칙 그대로 — 제목 32px·500, 설명 16px·500, 버튼 위 30px */
+.mo-hero-text h3{margin:0;font-size:32px;font-weight:500;line-height:1.4;color:var(--color-neutral-9);}
+.mo-hero-text p{margin:10px 0 0;font-size:16px;font-weight:500;line-height:1.4;color:var(--color-neutral-9);}
+/* 버튼: 원본 기본 .main__btn(라인형: 투명 바탕 + 검정 테두리)을 그대로 씀 */
+.mo-hero-text .main__btn{margin-top:30px;}
+@media (max-width:767px){
+  .main__visual.mo-wide .swiper-slide > a > figure > img{height:auto;aspect-ratio:4/5;object-position:50% 50%;}
+  .main__visual .mo-hero-text{top:auto;bottom:0;left:0;right:0;transform:none;max-width:none;width:auto;padding:90px 20px 26px;color:#fff;
+    background:linear-gradient(180deg,rgba(10,10,10,0) 0%,rgba(10,10,10,.4) 40%,rgba(10,10,10,.7) 100%);}
+  /* 원본 모바일 규칙: 제목 28px, 설명 14px·간격 6px, 버튼 위 20px. 어두운 사진 위라 흰색 라인 버튼 */
+  .mo-hero-text h3{font-size:28px;color:#fff;}
+  .mo-hero-text p{font-size:14px;margin-top:6px;color:#fff;}
+  .mo-hero-text .main__btn{margin-top:20px;border-color:#fff;color:#fff;}
+}
+
+/* Follow Us(PC): 회색 카드는 기본 그리드(좌우 50px)에 그대로 두고, 카드 안 내용은 양쪽 50px 여백을 똑같이 둠.
+   (전에는 오른쪽만 카드 밖까지 넘쳐서 왼쪽 여백만 커 보였음) 사진 4장이 카드 안쪽 폭에 딱 맞게 들어감 (사용자 요청 2026-12-16) */
+@media (min-width:1024px){
+  .main__instagram > div > .main__section-contents{margin-left:0;margin-right:0;}
+  .main__instagram .swiper-slide{width:calc((100% - 48px) / 4) !important;}
+  /* 넓은 화면(1544px 넘게)에서 제목·@버튼만 1444px로 가운데 묶여 사진 줄과 어긋나던 것 → 카드 안 같은 폭으로 */
+  .main__instagram > div > .main__section-header,.main__instagram > div > .main__section-footer{max-width:none;margin-inline:0;}
+}
+
+/* 제형 큰 배너: 사진을 가로 4:3으로 바꿔 세로 길이를 줄임(1440 기준 736→503px, 모바일 377→257px). images.py에서 만듦 (사용자 요청 2026-12-16).
+   모바일은 4:3이면 글자가 칸 33%부터 덮어서, 정사각으로 보이게 함(좌우만 잘림) */
+@media (max-width:767px){
+  .main__grid-banner .banner figure img{aspect-ratio:1/1;height:auto;object-fit:cover;object-position:50% 50%;}
+}
+
+/* 히어로 카피 세로 가운데(사용자 요청 2026-12-16): PC는 왼쪽 정렬 그대로 두고 사진 높이의 가운데에 둠.
+   모바일은 사진 가운데 제품 위에 흰 글자가 얹히면 안 읽혀서 아래쪽 어두운 부분 그대로 */
+@media (min-width:768px){
+  .main__visual .mo-hero-text{top:62% !important;bottom:auto !important;transform:translateY(-50%) !important;}  /* 사용자 요청 "더 내려줘": 50%→62% */
+}
+/* 히어로 영문 타이틀 키움(사용자 요청 2026-12-16): PC 32→48px, 모바일 28→34px */
+.main__visual .mo-hero-text h3{font-size:48px;line-height:1.2;}
+@media (max-width:767px){ .main__visual .mo-hero-text h3{font-size:34px;} }
+/* PC 히어로 영문 타이틀 한 줄(사용자 요청 2026-12-16): 글자 칸 폭 제한을 풀고 줄바꿈 막음 */
+@media (min-width:768px){ .main__visual .mo-hero-text{width:auto !important;max-width:none !important;} .main__visual .mo-hero-text h3{white-space:nowrap;} }
+/* 헤더 메뉴 마우스 오버 효과 끔(사용자 요청 2026-12-16): SHOP·ABOUT 드롭다운 패널과 밑줄을 없애고, 누르면 바로 페이지 이동 */
+@media (min-width:1024px){
+  #header .header__category-depths{display:none !important;}
+  #header .header__category a::before{display:none !important;}
+}
+/* 히어로 카피 PC에서 숨김(사용자 요청 2026-12-16 "모바일만 남기고"): 새 세면대 사진은 왼쪽 수도꼭지·제품과 글자가 겹침 */
+@media (min-width:768px){ .main__visual .mo-hero-text{display:none !important;} }

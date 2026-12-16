@@ -1,0 +1,5 @@
+/* 리믹스 구조용 스타일 */
+/* 상단 띠배너 삭제 후 높이 0 */
+:root{--top-banner-height:0px !important;}
+/* 상품: 마우스오버 사진 없음 → 마우스 올려도 상품 정보 그대로 */
+.product-item:hover .description,.product-item.is-hover .description{opacity:1 !important;}

@@ -1,0 +1,152 @@
+/* 보여주기용 하위 페이지 (SHOP·상품 상세·ABOUT·COMMUNITY) — pages.py 가 만든 페이지에서만 불러옴
+   색·글꼴·버튼은 메인과 같은 값(theme.css 변수, .main__btn) 사용 */
+.bl-page{--bl-line:#e5e5e5;--bl-sub:#767676;padding:60px 0 120px;color:var(--color-neutral-9,#0a0a0a);}
+.bl-page img{display:block;width:100%;height:auto;}
+.bl-head{text-align:center;margin-bottom:48px;}
+.bl-head h2{font-size:40px;font-weight:500;line-height:1.2;letter-spacing:-0.01em;}
+.bl-head p{margin-top:12px;font-size:16px;color:var(--bl-sub);}
+.bl-eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--bl-sub);margin-bottom:12px;}
+
+/* 탭 (SHOP 분류, COMMUNITY) */
+.bl-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:32px;}
+.bl-tabs button,.bl-detail-tabs button{font:inherit;font-size:14px;font-weight:500;padding:10px 20px;border:1px solid var(--bl-line);border-radius:999px;background:#fff;color:inherit;cursor:pointer;}
+.bl-tabs button.on{background:var(--color-neutral-9,#0a0a0a);border-color:var(--color-neutral-9,#0a0a0a);color:#fff;}
+.bl-bar{display:flex;justify-content:space-between;font-size:14px;color:var(--bl-sub);padding-bottom:16px;margin-bottom:24px;border-bottom:1px solid var(--bl-line);}
+.bl-bar b{color:var(--color-neutral-9,#0a0a0a);font-weight:600;}
+.bl-shop + .main__grid-banner{padding-bottom:120px;}
+.bl-panel{display:none;}
+.bl-panel.on{display:block;}
+
+/* 상품 상세 */
+.bl-detail-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:72px;align-items:start;}
+.bl-gallery-main{aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#f3f3f3;}
+.bl-gallery-main img{height:100%;object-fit:cover;}
+.bl-gallery-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px;}
+.bl-gallery-thumbs button{padding:0;border:1px solid transparent;border-radius:10px;overflow:hidden;aspect-ratio:1;cursor:pointer;background:#f3f3f3;opacity:.6;}
+.bl-gallery-thumbs button.on{opacity:1;border-color:var(--color-neutral-9,#0a0a0a);}
+.bl-gallery-thumbs img{height:100%;object-fit:cover;}
+.bl-info{position:sticky;top:120px;}
+.bl-cat{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--bl-sub);}
+.bl-info h2{margin-top:10px;font-size:30px;font-weight:500;line-height:1.3;}
+.bl-sum{margin-top:10px;font-size:16px;color:var(--bl-sub);}
+.bl-price{display:flex;align-items:baseline;gap:10px;margin-top:24px;padding-bottom:24px;border-bottom:1px solid var(--bl-line);}
+.bl-pct{font-size:22px;font-weight:600;color:#e0482f;}
+.bl-price strong{font-size:24px;font-weight:600;}
+.bl-price del{font-size:15px;color:#aaa;}
+.bl-meta{display:grid;grid-template-columns:72px 1fr;gap:12px 16px;padding:24px 0;font-size:14px;border-bottom:1px solid var(--bl-line);}
+.bl-meta dt{color:var(--bl-sub);}
+.bl-qty{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px;padding:16px 20px;background:#f6f6f6;border-radius:12px;font-size:14px;}
+.bl-stepper{display:flex;align-items:center;border:1px solid var(--bl-line);border-radius:999px;background:#fff;}
+.bl-stepper button{width:36px;height:36px;border:0;background:none;font-size:18px;cursor:pointer;color:inherit;}
+.bl-stepper input{width:32px;border:0;text-align:center;font:inherit;background:none;}
+.bl-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:24px;font-size:15px;}
+.bl-total strong{font-size:26px;font-weight:600;}
+.bl-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px;}
+.bl-btn{height:56px;border-radius:999px;border:1px solid var(--color-neutral-9,#0a0a0a);background:#fff;color:var(--color-neutral-9,#0a0a0a);font:inherit;font-size:15px;font-weight:500;cursor:pointer;}
+.bl-btn-dark{background:var(--color-neutral-9,#0a0a0a);color:#fff;}
+.bl-detail-tabs{display:flex;justify-content:center;gap:8px;margin:120px 0 56px;padding-top:56px;border-top:1px solid var(--bl-line);}
+.bl-detail-tabs button.on{background:var(--color-neutral-9,#0a0a0a);border-color:var(--color-neutral-9,#0a0a0a);color:#fff;}
+.bl-detail .bl-panel{max-width:760px;margin:0 auto;text-align:center;}
+.bl-detail .bl-panel h3{font-size:30px;font-weight:500;line-height:1.35;}
+.bl-detail .bl-panel h4{margin-top:72px;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--bl-sub);}
+.bl-lead{margin-top:16px;font-size:16px;line-height:1.7;color:#444;}
+.bl-detail .bl-panel img{margin-top:48px;border-radius:16px;}
+.bl-points{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px;text-align:left;}
+.bl-points li{display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:16px;background:#f6f6f6;}
+.bl-points b{font-size:13px;font-weight:600;color:var(--bl-sub);}
+.bl-points strong{font-size:18px;font-weight:500;}
+.bl-points span{font-size:14px;line-height:1.6;color:#555;}
+.bl-table{display:grid;grid-template-columns:120px 1fr;text-align:left;font-size:14px;border-top:1px solid var(--color-neutral-9,#0a0a0a);}
+.bl-table dt,.bl-table dd{padding:16px 12px;border-bottom:1px solid var(--bl-line);}
+.bl-table dt{background:#f6f6f6;color:var(--bl-sub);}
+.bl-empty{padding:80px 0;font-size:15px;color:var(--bl-sub);}
+.bl-related{margin-top:120px;}
+
+/* ABOUT — 콤미니 ABOUT 블록 구성(둥근 블록 3개, 사이 20px)과 같은 크기·글자 크기 */
+.bl-about{display:flex;flex-direction:column;gap:20px;padding:0 0 120px;color:var(--color-neutral-9,#0a0a0a);}
+.bl-ab{position:relative;border-radius:15px;overflow:hidden;}
+.bl-ab figure{margin:0;}
+.bl-ab img{display:block;width:100%;height:100%;object-fit:cover;}
+.bl-ab h2{font-weight:500;line-height:1.4;}
+/* ① 큰 사진 + 오른쪽 큰 문구 (사진 오른쪽 타일 빈 곳) */
+.bl-ab-01{height:1024px;}
+.bl-ab-01 figure{height:100%;}
+.bl-ab-01 img{object-position:50% 50%;}
+/* ② 색 블록 가운데 문구 */
+.bl-ab-02{min-height:620px;padding:60px 50px;background:var(--color-primary,#C9E0F4);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.bl-ab-02 h2{font-size:52px;}
+.bl-ab-02 p{margin-top:24px;font-size:18px;line-height:1.4;}
+/* ③ 왼쪽 글·목록 / 오른쪽 세로 사진 */
+.bl-ab-03{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:#f8f8f8;}  /* 높이 고정(1000px) 대신 사진 비율로 → 사진이 잘리지 않음(사용자 요청) */
+.bl-ab-03 .bl-ab-text{display:flex;flex-direction:column;justify-content:space-between;padding:60px 50px;}
+.bl-ab-03 h2{font-size:32px;}
+.bl-ab-story{padding-top:32px;border-top:1px solid var(--color-neutral-9,#0a0a0a);}
+.bl-ab-story h3{font-size:28px;font-weight:600;line-height:1.4;}
+.bl-ab-story p{margin-top:20px;font-size:18px;line-height:1.8;color:#333;word-break:keep-all;}
+.bl-ab-03 figure{aspect-ratio:1080/1438;height:auto;}
+
+/* COMMUNITY */
+.bl-community .bl-panel{margin:0;}
+.bl-board{border-top:1px solid var(--color-neutral-9,#0a0a0a);font-size:15px;}
+.bl-board li{display:grid;grid-template-columns:80px 1fr 120px 120px;align-items:center;padding:20px 8px;border-bottom:1px solid var(--bl-line);}
+.bl-board .bl-board-head{font-size:13px;color:var(--bl-sub);padding:14px 8px;}
+.bl-board .bl-no,.bl-board .bl-writer,.bl-board .bl-date{text-align:center;color:var(--bl-sub);font-size:14px;}
+.bl-board a{color:inherit;}
+.bl-events{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.bl-events li{display:flex;flex-direction:column;gap:8px;}
+.bl-events img{aspect-ratio:1;object-fit:cover;border-radius:16px;margin-bottom:8px;}
+.bl-events strong{font-size:18px;font-weight:500;}
+.bl-events span{font-size:14px;color:var(--bl-sub);}
+.bl-faq{border-top:1px solid var(--color-neutral-9,#0a0a0a);}
+.bl-faq details{border-bottom:1px solid var(--bl-line);}
+.bl-faq summary{display:flex;justify-content:space-between;padding:22px 8px;font-size:16px;font-weight:500;cursor:pointer;list-style:none;}
+.bl-faq summary::-webkit-details-marker{display:none;}
+.bl-faq summary::after{content:'+';font-weight:400;}
+.bl-faq details[open] summary::after{content:'−';}
+.bl-faq p{padding:0 8px 24px;font-size:15px;line-height:1.7;color:#555;}
+
+/* 구매 안내 창 */
+#bl-demo{border:0;border-radius:16px;padding:32px;max-width:320px;text-align:center;}
+#bl-demo::backdrop{background:rgba(0,0,0,.4);}
+#bl-demo p{font-size:15px;line-height:1.6;}
+#bl-demo button{margin-top:20px;padding:10px 28px;border-radius:999px;border:0;background:var(--color-neutral-9,#0a0a0a);color:#fff;font:inherit;cursor:pointer;}
+
+/* 태블릿·모바일 */
+@media (max-width:1023px){
+  .bl-page{padding:40px 0 100px;}
+  .bl-detail-top{grid-template-columns:1fr;gap:32px;}
+  .bl-info{position:static;}
+  .bl-points{grid-template-columns:1fr;}
+}
+@media (max-width:767px){
+  .bl-head{margin-bottom:32px;}
+  .bl-head h2{font-size:30px;}
+  .bl-head p{font-size:14px;}
+  .bl-tabs{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;}
+  .bl-tabs button{flex:none;}
+  .bl-info h2{font-size:24px;}
+  .bl-detail-tabs{margin-top:72px;padding-top:40px;}
+  .bl-detail .bl-panel h3{font-size:22px;}
+  .bl-board li{grid-template-columns:1fr 84px;row-gap:4px;}
+  .bl-board .bl-no,.bl-board .bl-writer,.bl-board .bl-board-head{display:none;}
+  .bl-board .bl-date{text-align:right;}
+  .bl-events{grid-template-columns:1fr;}
+  .bl-table{grid-template-columns:88px 1fr;}
+}
+
+/* ABOUT 태블릿·모바일 (콤미니 모바일: 블록 사이 10px, 사진 블록 500px, 사진 위·글 아래) */
+@media (max-width:1023px){
+  .bl-about{padding:0 0 100px;gap:10px;}
+  .bl-ab-01{height:500px;}
+  .bl-ab-01 img{object-position:44% 50%;}
+  .bl-ab-02{min-height:0;padding:40px 16px;}
+  .bl-ab-02 h2{font-size:26px;}
+  .bl-ab-02 p{margin-top:16px;font-size:14px;}
+  .bl-ab-03{grid-template-columns:1fr;height:auto;}
+  .bl-ab-03 figure{order:-1;}
+  .bl-ab-03 .bl-ab-text{padding:40px 16px;gap:24px;}
+  .bl-ab-03 h2{font-size:22px;}
+  .bl-ab-story{padding-top:24px;}
+  .bl-ab-story h3{font-size:20px;}
+  .bl-ab-story p{margin-top:14px;font-size:14px;line-height:1.7;}
+}

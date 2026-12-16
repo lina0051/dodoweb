@@ -1,0 +1,10 @@
+/* Only offline safety and stale-render-state corrections. Original common/theme CSS unchanged. */
+.local-video-poster{width:100%;height:100%;object-fit:cover;display:block}
+.km-hbtn,.km-tabbar{display:none}
+#local-notice{border:0;border-radius:16px;padding:24px;max-width:min(420px,85vw);font:14px/1.7 Pretendard,sans-serif;color:#121212}
+#local-notice::backdrop{background:#0007}
+#local-notice button{display:block;margin:18px 0 0 auto;background:#121212;color:white;border:0;padding:8px 20px;border-radius:6px;cursor:pointer}
+@media(max-width:767px){.km-hbtn,.km-tabbar{display:flex}.header__top-banner .swiper-slide{height:30px}.main__product .name,.main__product .summary_desc,.main__video-shorts .name,.main__video-shorts .summary_desc{font-size:12px}.main__product .product_price span,.main__video-shorts .product_price span{font-size:13px}.main__product .product_custom span,.main__video-shorts .product_custom span{font-size:11px}}
+.header__top-banner .content.swiper{height:40px}
+@media(max-width:767px){.header__top-banner .content.swiper{height:30px}}
+@media(max-width:1023px){.main__product .name,.main__product .summary_desc,.main__video-shorts .name,.main__video-shorts .summary_desc{font-size:12px!important}.main__product .product_price span,.main__video-shorts .product_price span{font-size:13px!important}.main__product .product_custom span,.main__video-shorts .product_custom span{font-size:11px!important}.main__product .percent,.main__video-shorts .percent{font-size:12px!important}}
