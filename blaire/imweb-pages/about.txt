@@ -1,0 +1,343 @@
+<!-- blaire | 아임웹 코드 위젯 | ABOUT | 페이지 주소 /about -->
+<link data-bl rel="stylesheet" type="text/css" href="https://lina0051.github.io/dodoweb/blaire/css/common.css?v=9ffd4912">
+<link data-bl rel="stylesheet" type="text/css" href="https://lina0051.github.io/dodoweb/blaire/css/theme.css?v=1886fed5">
+<link data-bl rel="stylesheet" href="https://lina0051.github.io/dodoweb/blaire/css/inline.css?v=e3ba2f11">
+<link data-bl rel="stylesheet" href="https://lina0051.github.io/dodoweb/blaire/css/inline-attributes.css?v=6f7212f4">
+<link data-bl rel="stylesheet" href="https://lina0051.github.io/dodoweb/blaire/css/local-patches.css?v=a72db389">
+<link data-bl rel="stylesheet" type="text/css" href="https://lina0051.github.io/dodoweb/blaire/css/mochimo-layout.css?v=98a61eb2">
+<link data-bl rel="stylesheet" type="text/css" href="https://lina0051.github.io/dodoweb/blaire/css/mochimo.css?v=f0c3a254">
+<link data-bl rel="stylesheet" href="https://lina0051.github.io/dodoweb/blaire/css/pages.css?v=445b9668">
+<link data-bl rel="stylesheet" href="https://lina0051.github.io/dodoweb/blaire/css/imweb.css">
+<div id="bl-imweb" data-html-class="chrome mac retina collected-style-0" data-body-class="cf-main collected-style-1">
+<header id="header">
+    <div class="header__inner">
+        <nav class="header__nav">
+            <div class="header__gnb mo-icon-button btn-aside">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2.5 10H17.5" stroke="#121212" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M2.5 5H17.5" stroke="#121212" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M2.5 15H17.5" stroke="#121212" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+            </div>
+            <div class="header__category">
+                <ul>
+    <li data-depth="shop"><a href="/shop" data-original-href="/product/list.html?cate_no=42">SHOP</a></li>
+    <li data-depth="about"><a href="/about" data-original-href="/about/">ABOUT</a></li>
+    <li><a href="/community" data-original-href="/event/list.html?cate_no=48">COMMUNITY</a></li>
+</ul>
+            </div>
+            <div class="header__logo collected-style-3">
+                <div boostify-banner-code="logo" class="boostify-bannermanager boostify-bannermanager-logo">
+                    <a href="/" target="" data-pc-size="150px" data-mo-size="100px" class="boostify-bannermanager-item" data-boostify-group-code="logo" data-boostify-banner-index="0"><img src="https://lina0051.github.io/dodoweb/blaire/assets/img/mochimo/logo-dark.svg" data-boostify-banner-id="19765" alt="blaire" loading="eager"></a>
+                </div>
+            </div>
+            <ul class="header__gnb">
+                <li class="search">
+                    <a href="#n">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z" stroke="#121212" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <path d="M20.9999 20.9999L16.6499 16.6499" stroke="#121212" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                    </a>
+                </li>
+                <li class="xans-element- xans-layout xans-layout-statelogoff mypage join-button "><a href="#local-unavailable" data-original-href="/member/login.html">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="#121212" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <path d="M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z" stroke="#121212" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                    </a>
+            <div class="join-benefit-bubble collected-style-4">첫 가입 +3,000<span class="collected-style-5"></span></div>    
+        </li>
+                <li class="xans-element- xans-layout xans-layout-orderbasketcount basket "><a href="#local-unavailable" data-original-href="/order/basket.html">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_9114_219)">
+                                <path d="M9 22C9.55228 22 10 21.5523 10 21C10 20.4477 9.55228 20 9 20C8.44772 20 8 20.4477 8 21C8 21.5523 8.44772 22 9 22Z" stroke="#121212" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                <path d="M20 22C20.5523 22 21 21.5523 21 21C21 20.4477 20.5523 20 20 20C19.4477 20 19 20.4477 19 21C19 21.5523 19.4477 22 20 22Z" stroke="#121212" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                <path d="M1 1H5L7.68 14.39C7.77144 14.8504 8.02191 15.264 8.38755 15.5583C8.75318 15.8526 9.2107 16.009 9.68 16H19.4C19.8693 16.009 20.3268 15.8526 20.6925 15.5583C21.0581 15.264 21.3086 14.8504 21.4 14.39L23 6H6" stroke="#121212" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                            </g>
+                            <defs>
+                                <clipPath id="clip0_9114_219">
+                                    <rect width="24" height="24" fill="white"></rect>
+                                </clipPath>
+                            </defs>
+                        </svg>
+                        <span class="EC-Layout-Basket-count displaynone">0</span>
+                    </a>
+</li>
+            </ul>
+        <button type="button" class="km-hbtn r" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg></button></nav>
+        <div class="header__category-depths">
+            <div>
+                <div data-depth="shop">
+                    <div boostify-banner-code="header-category-shop" class="boostify-bannermanager boostify-bannermanager-header-category-shop">
+                        <a href="#local-unavailable" rel="" class="boostify-bannermanager-item" data-boostify-group-code="header-category-shop" data-boostify-banner-index="0" data-original-href="/product/list.html?cate_no=43">
+                            <figure><img src="https://lina0051.github.io/dodoweb/blaire/assets/img/mochimo/menu-shop-1.jpg" data-boostify-banner-id="19817" alt="[탄력 케어] 블레어 콜라겐 부스트 세럼" loading="eager"></figure>
+                            <div class="text-content">
+                                <h3>[탄력 케어] 블레어 콜라겐 부스트 세럼</h3>
+                            </div>
+                        </a><a href="#local-unavailable" rel="" class="boostify-bannermanager-item" data-boostify-group-code="header-category-shop" data-boostify-banner-index="1" data-original-href="/product/list.html?cate_no=44">
+                            <figure><img src="https://lina0051.github.io/dodoweb/blaire/assets/img/mochimo/menu-shop-2.jpg" data-boostify-banner-id="19814" alt="[순한 세안] 블레어 퓨리파잉 클렌징 젤" loading="eager"></figure>
+                            <div class="text-content">
+                                <h3>[순한 세안] 블레어 퓨리파잉 클렌징 젤</h3>
+                            </div>
+                        </a><a href="#local-unavailable" rel="" class="boostify-bannermanager-item" data-boostify-group-code="header-category-shop" data-boostify-banner-index="2" data-original-href="/product/list.html?cate_no=45">
+                            <figure><img src="https://lina0051.github.io/dodoweb/blaire/assets/img/mochimo/menu-shop-3.jpg" data-boostify-banner-id="19816" alt="[수분 진정] 블레어 하이드라 페이스 크림" loading="eager"></figure>
+                            <div class="text-content">
+                                <h3>[수분 진정] 블레어 하이드라 페이스 크림</h3>
+                            </div>
+                        </a><a href="#local-unavailable" rel="" class="boostify-bannermanager-item" data-boostify-group-code="header-category-shop" data-boostify-banner-index="3" data-original-href="/product/list.html?cate_no=46">
+                            <figure><img src="https://lina0051.github.io/dodoweb/blaire/assets/img/mochimo/menu-shop-4.jpg" data-boostify-banner-id="19815" alt="[촉촉 보습] 블레어 하이드라 바디 크림" loading="eager"></figure>
+                            <div class="text-content">
+                                <h3>[촉촉 보습] 블레어 하이드라 바디 크림</h3>
+                            </div>
+                        </a>
+                    </div>
+                    <a href="#local-unavailable" class="more_btn" data-original-href="/product/list.html?cate_no=42">SHOP ALL</a>
+                </div>
+                <div data-depth="about">
+                    <div boostify-banner-code="header-category-about" class="boostify-bannermanager boostify-bannermanager-header-category-about">
+                        <a href="#local-unavailable" rel="" class="boostify-bannermanager-item" data-boostify-group-code="header-category-about" data-boostify-banner-index="0" data-original-href="/about/">
+                            <figure><img src="https://lina0051.github.io/dodoweb/blaire/assets/img/mochimo/menu-story.jpg" data-boostify-banner-id="19818" alt="OUR STORY" loading="eager"></figure>
+                            <div class="text-content">
+                                <h3>OUR STORY</h3>
+                            </div>
+                        </a><a href="#local-unavailable" rel="" class="boostify-bannermanager-item" data-boostify-group-code="header-category-about" data-boostify-banner-index="1" data-original-href="/board/gallery/list.html?board_no=8">
+                            <figure><img src="https://lina0051.github.io/dodoweb/blaire/assets/img/mochimo/menu-notes.jpg" data-boostify-banner-id="19819" alt="OUR NOTES" loading="eager"></figure>
+                            <div class="text-content">
+                                <h3>OUR NOTES</h3>
+                            </div>
+                        </a><a href="#none" target="" rel="" class="boostify-bannermanager-item" data-boostify-group-code="header-category-about" data-boostify-banner-index="2">
+                            <figure><img src="https://lina0051.github.io/dodoweb/blaire/assets/img/mochimo/menu-standards.jpg" data-boostify-banner-id="19820" alt="OUR STANDARDS" loading="eager"></figure>
+                            <div class="text-content">
+                                <h3>OUR STANDARDS</h3>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="header__search">
+            <div class="header-search__inner">
+                <div class="close"></div>
+                <div class="search-form">
+                    <form id="searchBarForm" name="" enctype="multipart/form-data" data-static-form="true">
+<div class="xans-element- xans-layout xans-layout-searchheader ">
+                        <input id="keyword" name="keyword" fw-filter="" fw-label="검색어" fw-msg="" class="inputTypeText" placeholder="검색어를 입력해 주세요." type="text">                        
+<div>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-label="search" height="18px">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path>
+                            </svg>
+                        </div>
+</div>
+</form>                </div>
+                <div class="search-keyword">
+                    <div class="xans-element- xans-search xans-search-hotkeyword"><p>인기 검색어</p>
+<ul>
+                            <li class="xans-record-">
+                                <a href="/shop" data-original-href="/product/search.html?keyword=헤어 오일">헤어 오일</a>
+                            </li>
+                            <li class="xans-record-">
+                                <a href="/shop" data-original-href="/product/search.html?keyword=4종 세트">4종 세트</a>
+                            </li>
+<li class="xans-record-">
+                                <a href="/shop" data-original-href="/product/search.html?keyword=잔머리">잔머리</a>
+                            </li>
+                        </ul>
+</div>
+                    <div class="recent-keyword">
+                        <p>최근 검색어</p>
+                        <ul>
+                            <li class="empty">최근 검색어가 없습니다.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+        <aside id="aside" class="xans-element- xans-layout xans-layout-slidepackage"><div class="aside__header">
+        <div class="aside__header-top">
+            <div class="close-button">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15 5L5 15" stroke="#121212" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M5 5L15 15" stroke="#121212" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+            </div>
+            <div class="aside__logo collected-style-6">
+                <div boostify-banner-code="logo" class="boostify-bannermanager boostify-bannermanager-logo">
+                    <a href="/" target="" data-pc-size="150px" data-mo-size="100px" class="boostify-bannermanager-item" data-boostify-group-code="logo" data-boostify-banner-index="0"><img src="https://lina0051.github.io/dodoweb/blaire/assets/img/mochimo/logo-dark.svg" data-boostify-banner-id="19765" alt="blaire" loading="eager"></a>
+                </div>
+            </div>
+            <ul class="aside__gnb">
+                <li class="xans-element- xans-layout xans-layout-orderbasketcount basket "><a href="#local-unavailable" data-original-href="/order/basket.html">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_9114_219)">
+                                <path d="M9 22C9.55228 22 10 21.5523 10 21C10 20.4477 9.55228 20 9 20C8.44772 20 8 20.4477 8 21C8 21.5523 8.44772 22 9 22Z" stroke="#121212" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                <path d="M20 22C20.5523 22 21 21.5523 21 21C21 20.4477 20.5523 20 20 20C19.4477 20 19 20.4477 19 21C19 21.5523 19.4477 22 20 22Z" stroke="#121212" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                <path d="M1 1H5L7.68 14.39C7.77144 14.8504 8.02191 15.264 8.38755 15.5583C8.75318 15.8526 9.2107 16.009 9.68 16H19.4C19.8693 16.009 20.3268 15.8526 20.6925 15.5583C21.0581 15.264 21.3086 14.8504 21.4 14.39L23 6H6" stroke="#121212" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                            </g>
+                            <defs>
+                                <clipPath id="clip0_9114_219">
+                                    <rect width="24" height="24" fill="white"></rect>
+                                </clipPath>
+                            </defs>
+                        </svg>
+                        <span class="EC-Layout-Basket-count displaynone">0</span>
+                    </a>
+</li>
+            </ul>
+        </div>
+        <div class="aside__header-bottom">
+            <div class="search-form">
+                <form id="searchBarForm" name="" enctype="multipart/form-data" data-static-form="true">
+<div class="xans-element- xans-layout xans-layout-searchheader ">
+                    <input id="keyword" name="keyword" fw-filter="" fw-label="검색어" fw-msg="" class="inputTypeText" placeholder="검색어를 입력해 주세요." type="text">                    
+<div>
+                        <div>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-label="search" height="18px">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path>
+                            </svg>
+                        </div>
+                    </div>
+</div>
+</form>            </div>
+        </div>
+    </div>
+<div class="aside__contents">
+        <div id="category" class="xans-element- xans-layout xans-layout-category aside__category"><ul>
+    <li data-cate="42" class="xans-record-"><a href="/shop" data-original-href="/category/shop/42/">SHOP</a><span class="on"></span><ul class="loaded collected-style-7" data-km-open="1"><li data-cate="43">
+                        <a href="/shop" data-original-href="/product/list.html?cate_no=43">[탄력 케어] 블레어 콜라겐 부스트 세럼</a>
+                    </li><li data-cate="44">
+                        <a href="/shop" data-original-href="/product/list.html?cate_no=44">[순한 세안] 블레어 퓨리파잉 클렌징 젤</a>
+                    </li><li data-cate="45">
+                        <a href="/shop" data-original-href="/product/list.html?cate_no=45">[수분 진정] 블레어 하이드라 페이스 크림</a>
+                    </li><li data-cate="46">
+                        <a href="/shop" data-original-href="/product/list.html?cate_no=46">[촉촉 보습] 블레어 하이드라 바디 크림</a>
+                    </li></ul></li>
+        <li>
+        <a href="/about" data-original-href="/about/">ABOUT</a>
+        <span></span>
+        <ul class="loaded">
+            <li><a href="/about" data-original-href="/about/">OUR STORY</a></li>
+            <li><a href="/community" data-original-href="/board/gallery/list.html?board_no=8">OUR NOTES</a></li>
+            <li><a href="#n">OUR STANDARDS</a></li>
+        </ul>
+    </li>
+    <li class="xans-element- xans-layout xans-layout-boardinfo"><a href="/community" data-original-href="/board/free/list.html?board_no=1">COMMUNITY</a>
+<span></span>
+<ul class="loaded">
+            <li class="km-event"><a href="/community" data-original-href="/event/list.html?cate_no=48">EVENT</a></li><li class="xans-record-"><a href="/community" data-original-href="/board/faq/list.html?board_no=3">FAQ</a></li>
+            <li class="xans-record-"><a href="/community" data-original-href="/board/product/list.html?board_no=6">Q&amp;A</a></li>
+<li class="xans-record-"><a href="/community" data-original-href="/board/free/list.html?board_no=1">NOTICE</a></li>
+<li class="xans-record-"><a href="/community" data-original-href="/board/product/list_photo.html?board_no=4">REVIEW</a></li>
+        </ul>
+</li>
+</ul>
+</div>
+    </div>
+<div class="aside__footer">
+        <ul class="xans-element- xans-layout xans-layout-statelogoff aside__gnb "><li class="point"><a href="#local-unavailable" data-original-href="/member/login.html">로그인</a></li>
+<li class="join-button">
+                <a href="#local-unavailable" data-original-href="/member/join.html">회원가입</a>
+            <div class="join-benefit-bubble collected-style-8">첫 가입 +3,000<span class="collected-style-9"></span></div>    
+        </li>
+</ul>
+            </div>
+</aside>
+        <div id="wrap" class="collected-style-10">
+            <div class="container">
+<section class="bl-about">
+    <div class="bl-ab bl-ab-01">
+        <figure><img src="https://lina0051.github.io/dodoweb/blaire/assets/img/mochimo/about-main.jpg" alt="하늘색 타일 위에 놓인 블레어 페이스 케어 제품"></figure>
+    </div>
+    <div class="bl-ab bl-ab-02">
+        <h2>FACE &amp; BODY DAILY</h2>
+        <p>세안하고, 바르고, 감싸는 하루의 짧은 순간.<br>복잡한 단계 없이 필요한 것만 손 닿는 곳에 두면 돼요.<br><br>블레어는 얼굴부터 바디까지<br>매일 편하게 쓰는 순한 데일리 케어를 만듭니다.</p>
+    </div>
+    <div class="bl-ab bl-ab-03">
+        <div class="bl-ab-text"><h2>WHY BLAIRE</h2>
+            <div class="bl-ab-story"><h3>욕실 선반 위,<br>매일 손이 가는 순한 케어</h3>
+            <p>바쁜 아침에도, 지친 저녁에도 피부를 챙기는 시간은 짧고 편안해야 한다고 생각했어요. 블레어는 민감한 날에도 부담 없이 쓸 수 있도록 피부 자극 테스트를 마친 순한 처방에, 끈적임 없이 빠르게 스며드는 가벼운 사용감을 담았습니다.</p>
+            <p>클렌징 젤로 하루를 시작하고, 세럼과 페이스 크림으로 결을 채우고, 바디 크림으로 마무리하기까지. 얼굴부터 바디까지 하나로 이어지는 루틴을 욕실 선반 위에 그대로 두고 매일 꺼내 쓰는 즐거움까지 함께 전하고 싶어요.</p></div>
+        </div>
+        <figure><img src="https://lina0051.github.io/dodoweb/blaire/assets/img/mochimo/about-why.jpg" alt="욕실 선반 위 블레어 제품"></figure>
+    </div>
+</section>
+            </div>
+        </div>
+        <div class="fixed-menu collected-style-228">
+    <ul boostify-banner-code="fixed-banner" class="boostify-bannermanager boostify-bannermanager-fixed-banner">
+        <li class="fixed_kakao boostify-bannermanager-item">
+            <a href="#none" target="" data-boostify-group-code="fixed-banner" data-boostify-banner-index="0"><img src="https://lina0051.github.io/dodoweb/blaire/assets/img/mochimo/mochimo-float.png" data-boostify-banner-id="19786" alt="blaire 채널" loading="eager"></a>
+        </li>
+    </ul>
+</div>
+        <review-instagram-feed id="review-if-footer"></review-instagram-feed><footer id="footer" class="xans-element- xans-layout xans-layout-footer"><div class="footer__inner">
+        <div class="footer__link">
+            <ul>
+                <li>
+                    <a href="#local-unavailable" data-original-href="/shopinfo/company.html">BRAND</a>
+                </li>
+                <li>
+                    <a href="#local-unavailable" data-original-href="/shopinfo/guide.html">GUIDE</a>
+                </li>
+                <li>
+                    <a href="#local-unavailable" data-original-href="/member/agreement.html">AGREEMENT</a>
+                </li>
+                <li>
+                    <a href="#local-unavailable" data-original-href="/member/privacy.html">PRIVACY</a>
+                </li>
+                <li>
+                    <a href="#local-unavailable" data-original-href="https://www.instagram.com/">INSTAGRAM</a>
+                </li>
+            </ul>
+        </div>
+        <div class="footer__shop-info is-open ">
+            <button class="footer__info-toggle" type="button">
+                <span>INFORMATION</span>
+            </button>
+            <p>
+                <span>회사명 주식회사 블레어(예시)</span>
+                <span>사업자번호 000-00-00000</span>
+                <span>대표자 홍길동</span>
+                <span>사업자주소 서울시 ○○구 ○○로 00</span>
+                <span>이메일 hello@blaire.kr</span>
+                <span class="xans-element- xans-layout xans-layout-info ">고객센터 0000-0000</span>
+                <span>통신판매업신고번호 0000-서울○○-0000 <a href="#none">[사업자정보확인]</a></span>
+            </p>
+        </div>
+        <div class="footer__logo">
+            <div boostify-banner-code="footer-logo" class="boostify-bannermanager boostify-bannermanager-footer-logo">
+                <a href="#none" target="" class="boostify-bannermanager-item" data-boostify-group-code="footer-logo" data-boostify-banner-index="0"><img src="https://lina0051.github.io/dodoweb/blaire/assets/img/mochimo/logo-dark.svg" data-boostify-banner-id="19813" alt="blaire" loading="eager"></a>
+            </div>
+        </div>
+        <div class="footer__copy ">
+            <p>© blaire. All rights reserved.</p>
+            </div>
+    </div>
+</footer>
+<div id="overlay-mask"></div>
+<div id="progressPaybar" class="collected-style-229">
+    <div id="progressPaybarBackground" class="layerProgress"></div>
+    <div id="progressPaybarView">
+        <div>
+            <p>결제 중입니다.</p>
+        </div>
+    </div>
+</div>
+<div class="xans-element- xans-popup xans-popup-multipopup cf-multi-popup ">
+</div>
+    <span itemscope="" itemtype="https://schema.org/Organization" itemid="https://example.com/#organization">
+</span>
+<div id="fbe_common_top_script" class="collected-style-230">
+</div>
+<review-floating-button></review-floating-button><nav class="km-tabbar" aria-label="하단 메뉴"><a href="#none" data-k="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>메뉴</a><a href="/" data-k="home" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.2v-5.3H9.2V20H4z"></path></svg>홈</a><a href="#local-unavailable" data-k="cart" data-original-href="/order/basket.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6.2"></path><circle cx="9.5" cy="19.5" r="1.3"></circle><circle cx="17" cy="19.5" r="1.3"></circle></svg>장바구니<em data-n="0"></em></a><a href="#local-unavailable" data-k="my" data-original-href="/member/login.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"></circle><path d="M4.5 20c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5"></path></svg>로그인</a></nav>
+</div>
+<script src="https://lina0051.github.io/dodoweb/blaire/js/imweb-boot.js"></script>
+<script src="https://lina0051.github.io/dodoweb/blaire/js/vendor/jquery-3.7.1.min.js"></script>
+<script src="https://lina0051.github.io/dodoweb/blaire/js/vendor/swiper-11.1.14.min.js"></script>
+<script src="https://lina0051.github.io/dodoweb/blaire/js/site/original-ui.js?v=5fdf8442"></script>
+<script src="https://lina0051.github.io/dodoweb/blaire/js/site/original-hero.js?v=b582f00d"></script>
+<script src="https://lina0051.github.io/dodoweb/blaire/js/site/local-runtime.js?v=7a0f4c3d"></script>
+<script src="https://lina0051.github.io/dodoweb/blaire/js/site/mochimo-lift.js?v=348efcf7"></script>
+<script src="https://lina0051.github.io/dodoweb/blaire/js/site/pages.js?v=48e77386"></script>
