@@ -46,19 +46,9 @@
         });
       });
     }
-    // 구매·장바구니: 보여주기용 안내
+    // 구매·장바구니: 아임웹 장바구니로(안내 팝업 없음)
     document.querySelectorAll('[data-demo]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var d = document.querySelector('#bl-demo');
-        if (!d) {
-          d = document.createElement('dialog'); d.id = 'bl-demo';
-          d.innerHTML = '<p>디자인 예시 페이지라 실제 구매는 되지 않아요.</p><button type="button">닫기</button>';
-          d.querySelector('button').onclick = function () { d.close(); };
-          d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
-          document.body.appendChild(d);
-        }
-        d.showModal();
-      });
+      b.addEventListener('click', function () { location.href = '/shop_cart'; });
     });
   });
 })();
