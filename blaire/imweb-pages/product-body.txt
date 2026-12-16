@@ -6,7 +6,7 @@
 <link data-bl rel="stylesheet" href="https://lina0051.github.io/dodoweb/blaire/css/local-patches.css?v=a72db389">
 <link data-bl rel="stylesheet" type="text/css" href="https://lina0051.github.io/dodoweb/blaire/css/mochimo-layout.css?v=98a61eb2">
 <link data-bl rel="stylesheet" type="text/css" href="https://lina0051.github.io/dodoweb/blaire/css/mochimo.css?v=63a26d95">
-<link data-bl rel="stylesheet" href="https://lina0051.github.io/dodoweb/blaire/css/pages.css?v=62eed8ae">
+<link data-bl rel="stylesheet" href="https://lina0051.github.io/dodoweb/blaire/css/pages.css?v=3799b636">
 <link data-bl rel="stylesheet" href="https://lina0051.github.io/dodoweb/blaire/css/imweb.css">
 <div id="bl-imweb" data-html-class="chrome mac retina collected-style-0" data-body-class="cf-main collected-style-1">
 <header id="header">
