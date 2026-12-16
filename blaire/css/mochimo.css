@@ -65,3 +65,6 @@
 }
 /* 히어로 카피 PC에서 숨김(사용자 요청 2026-12-16 "모바일만 남기고"): 새 세면대 사진은 왼쪽 수도꼭지·제품과 글자가 겹침 */
 @media (min-width:768px){ .main__visual .mo-hero-text{display:none !important;} }
+
+/* 머리글 로고 가운데 정렬(사용자 요청 2026-12-16): 로고 칸(PC 180px)은 가운데인데 그림(80px)이 칸 왼쪽에 붙어 PC에서 50px 왼쪽으로 치우쳤음 */
+.header__logo .boostify-bannermanager-logo,.header__logo .boostify-bannermanager-item{display:flex;justify-content:center;width:100%;}
