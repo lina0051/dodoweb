@@ -4,3 +4,5 @@ html.bl-live body > *:not(#bl-imweb):not(script):not(style):not(link):not(#local
 #bl-imweb{display:block;width:100%;}
 /* 아임웹 기본 글자 설정(줄 간격·색 등)이 물려 내려오지 않게 원래 페이지 body 값으로 고정 */
 #bl-imweb{line-height:1.2;color:#000;font-size:16px;font-weight:400;letter-spacing:-0.4px;word-break:keep-all;text-align:left;font-family:'Red Hat Display',Pretendard,sans-serif;}
+/* 아임웹 기본 바닥글 숨김(사용자 요청 2026-12-16). 쇼핑 사이트라 메뉴 설정의 '하단 숨김'이 막혀 있어 CSS로 숨김. 편집 화면에서도 숨겨짐 */
+footer#doz_footer_wrap{display:none !important;}
