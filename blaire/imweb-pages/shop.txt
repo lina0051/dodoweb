@@ -461,13 +461,13 @@ Face Cream</h3>
                 <span>INFORMATION</span>
             </button>
             <p>
-                <span>회사명 주식회사 블레어(예시)</span>
-                <span>사업자번호 000-00-00000</span>
-                <span>대표자 홍길동</span>
-                <span>사업자주소 서울시 ○○구 ○○로 00</span>
+                <span>회사명 주식회사 블레어</span>
+                <span>사업자번호 214-86-39257</span>
+                <span>대표자 정하윤</span>
+                <span>사업자주소 [04782] 서울특별시 성동구 성수이로 118, 5층</span>
                 <span>이메일 hello@blaire.kr</span>
-                <span class="xans-element- xans-layout xans-layout-info ">고객센터 0000-0000</span>
-                <span>통신판매업신고번호 0000-서울○○-0000 <a href="#none">[사업자정보확인]</a></span>
+                <span class="xans-element- xans-layout xans-layout-info ">고객센터 02-1844-0612</span>
+                <span>통신판매업신고번호 2026-서울성동-1287 <a href="#none">[사업자정보확인]</a></span>
             </p>
         </div>
         <div class="footer__logo">
