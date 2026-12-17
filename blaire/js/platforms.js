@@ -58,7 +58,14 @@ window.BL_PLATFORMS = window.BL_PLATFORMS || {};
     pages: sxPages,
     original: originalBy(sxPages, { mypage: '/my-page/orders', join: '/auth/signup', cart: '/cart', policy: '/terms/policy', privacy: '/terms/privacy' }),
     links: { shop: '/shop', cart: '/cart' },
-    css: []
+    css: [],
+    // 하단 띠배너("이 사이트는 식스샵 프로로 제작되었습니다", a#adBanner) 숨김(2026-12-17)
+    place: function () {
+      if (document.getElementById('bl-hide-sx')) return;
+      var st = document.createElement('style'); st.id = 'bl-hide-sx'; st.setAttribute('data-bl', '');
+      st.textContent = '#adBanner{display:none!important}';
+      document.head.appendChild(st);
+    }
   };
 
   // ── 로컬 미리보기 ──
