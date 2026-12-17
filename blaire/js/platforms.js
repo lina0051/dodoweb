@@ -8,6 +8,8 @@
 window.BL_PLATFORMS = window.BL_PLATFORMS || {};
 (function () {
   function framed() { try { return window.self !== window.top; } catch (e) { return true; } }
+  // 같은 사이트 안의 틀(아임웹 에디터)만 편집 화면으로 봄. 다른 사이트의 틀(포트폴리오 미리보기 등)은 방문 화면처럼
+  function editorFrame() { if (!framed()) return false; try { return window.parent.location.host === location.host; } catch (e) { return false; } }
   // 상품 번호(원본 사이트) → 우리 상품 페이지 파일
   var PRODUCT = { '11': 'product-serum.html', '12': 'product-cleansing.html', '13': 'product-face.html', '14': 'product-body.html' };
   function originalBy(p, s) {
@@ -38,7 +40,7 @@ window.BL_PLATFORMS = window.BL_PLATFORMS || {};
     // ?mode=(로그인·회원가입·약관)는 아임웹 화면을 그대로 보여줌
     skip: function (root) { if (!framed() && /[?&]mode=/.test(location.search)) { root.style.display = 'none'; return true; } },
     place: function (root) {
-      if (framed() || /[?&]edit=/.test(location.search)) return; // 편집 화면은 그대로(위젯을 고칠 수 있게)
+      if (editorFrame() || /[?&]edit=/.test(location.search)) return; // 편집 화면은 그대로(위젯을 고칠 수 있게)
       document.body.insertBefore(root, document.body.firstChild);
       document.documentElement.classList.add('bl-live');
       function off() {

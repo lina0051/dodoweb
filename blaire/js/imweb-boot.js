@@ -10,6 +10,8 @@
 (function(){
   var root=document.getElementById('bl-imweb'); if(!root) return;
   var framed=false; try{framed=window.self!==window.top;}catch(e){framed=true;}
+  // 편집 화면 = 같은 사이트 안의 틀(아임웹 에디터). 다른 사이트의 틀(포트폴리오 미리보기 등)은 방문 화면처럼 보여줌(2026-12-17)
+  var editor=false; if(framed){ try{editor=window.parent.location.host===location.host;}catch(e){editor=false;} }
   if(!framed && /[?&]mode=/.test(location.search)){
     root.style.display='none';
     var l=document.querySelectorAll('link[data-bl]'); for(var i=0;i<l.length;i++) l[i].disabled=true;
@@ -40,7 +42,7 @@
     a[j].setAttribute('href',u);
     if(/^https?:/.test(u)){ a[j].target='_blank'; a[j].rel='noopener'; }
   }
-  if(framed || /[?&]edit=/.test(location.search)) return;
+  if(editor || /[?&]edit=/.test(location.search)) return;
   document.body.insertBefore(root, document.body.firstChild);
   document.documentElement.className+=' bl-live';
   function off(){
