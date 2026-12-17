@@ -49,12 +49,12 @@ window.BL_PLATFORMS = window.BL_PLATFORMS || {};
     }
   };
 
-  // ── 식스샵(주소는 식스샵 페이지를 만든 뒤 채우기) ──
+  // ── 식스샵(blaire 상점에서 확인한 주소, 2026-12-17) ──
   var sxPages = { 'index.html': '/', 'shop.html': '/shop', 'about.html': '/about', 'community.html': '/community',
     'product-body.html': '/product-body', 'product-face.html': '/product-face', 'product-serum.html': '/product-serum', 'product-cleansing.html': '/product-cleansing' };
   window.BL_PLATFORMS.sixshop = {
     pages: sxPages,
-    original: originalBy(sxPages, { mypage: '/account', join: '/signup', cart: '/cart', policy: '/terms', privacy: '/privacy' }),
+    original: originalBy(sxPages, { mypage: '/my-page/orders', join: '/auth/signup', cart: '/cart', policy: '/terms/policy', privacy: '/terms/privacy' }),
     links: { shop: '/shop', cart: '/cart' },
     css: []
   };
