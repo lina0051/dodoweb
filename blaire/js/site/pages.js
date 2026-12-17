@@ -48,7 +48,7 @@
     }
     // 구매·장바구니: 아임웹 장바구니로(안내 팝업 없음)
     document.querySelectorAll('[data-demo]').forEach(function (b) {
-      b.addEventListener('click', function () { location.href = '/shop_cart'; });
+      b.addEventListener('click', function () { location.href = (window.BL_LINK||{}).cart || '/shop_cart'; });
     });
   });
 })();

@@ -1,0 +1,3 @@
+<div id="bl-imweb" data-page="product-body" data-platform="imweb"></div>
+<style>html:not(.bl-ready) body{visibility:hidden}</style>
+<script src="https://lina0051.github.io/dodoweb/blaire/js/loader.js"></script>
