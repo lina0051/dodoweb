@@ -36,6 +36,7 @@
   addScript(q(B + '/js/platforms.js')).then(function () {
     var P = (window.BL_PLATFORMS || {})[plat] || {};
     window.BL_LINK = P.links || {};
+    window.BL_PRODUCT = (P.products || {})[page] || '';  // 상세 페이지 구매·장바구니·관심 버튼 → 그 쇼핑몰의 실제 상품 페이지
     if (P.skip && P.skip(root)) { ready(); return; }
     return Promise.all([get('parts/' + page + '.json'), get('parts/header.html'), get('parts/footer.html')]).then(function (r) {
       var d = JSON.parse(r[0]);

@@ -50,6 +50,13 @@ window.BL_PLATFORMS = window.BL_PLATFORMS || {};
     pages: pagesWith(function (f) { return f === 'qna' ? '/qa' : slug(f); }),
     original: originalBy({ login: '/my-page/orders', join: '/auth/signup', cart: '/cart', policy: '/terms/policy', privacy: '/terms/privacy' }),
     links: { shop: '/shop', cart: '/cart' },
+    // 상세 페이지 → 식스샵에 등록한 실제 상품(2026-12-18 등록, /products/<slug>)
+    products: {
+      'product-1': '/products/l2s8rzl9e5zu', 'product-2': '/products/8udru6tp3yaf',
+      'product-3': '/products/daywvxvrvfjy', 'product-4': '/products/hemcc9nm23q8',
+      'product-5': '/products/2wq3hbgua4hy', 'product-6': '/products/nhzefejga8ln',
+      'product-7': '/products/puy8aqnkf5gg', 'product-8': '/products/lt47je29zane'
+    },
     css: [],
     // 하단 띠배너("이 사이트는 식스샵 프로로 제작되었습니다", a#adBanner) 숨김
     place: function () {
