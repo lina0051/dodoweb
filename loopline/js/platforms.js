@@ -24,6 +24,50 @@ window.BL_PLATFORMS = window.BL_PLATFORMS || {};
   }
   var slug = function (f) { return f === 'index' ? '/' : '/' + f; };
 
+  // 아임웹 로그인·회원가입 팝업을 우리 화면 위에 띄움. 아임웹 디자인 파일이 우리 화면을 흔들지 않게
+  // 투명한 전체 화면 틀(/shop_cart?bl_modal=…) 안에서 아임웹 팝업(SITE_MEMBER.openLogin·openJoin)만 보이게 함
+  function imwebModal(kind) {
+    if (document.getElementById('bl-modal')) return;
+    var wrap = document.createElement('div');
+    wrap.id = 'bl-modal';
+    wrap.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.45);transition:opacity .2s';
+    var f = document.createElement('iframe');
+    f.title = kind === 'join' ? '회원가입' : '로그인';
+    f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;opacity:0;transition:opacity .2s';
+    f.setAttribute('allowtransparency', 'true');
+    f.src = '/shop_cart?bl_modal=' + kind;
+    wrap.appendChild(f);
+    (document.getElementById('bl-imweb') || document.body).appendChild(wrap);
+    var loads = 0, seen = false, timer;
+    function close() { clearInterval(timer); wrap.remove(); }
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
+    f.addEventListener('load', function () {
+      loads++;
+      var w = f.contentWindow, d = f.contentDocument;
+      if (loads > 1) { // 로그인·가입 뒤 아임웹이 다른 주소로 보냄
+        var u = w.location.href; close();
+        if (/[?&]bl_modal=/.test(u) || u.split('#')[0] === location.href.split('#')[0]) location.reload(); else location.href = u;
+        return;
+      }
+      var st = d.createElement('style');
+      st.textContent = 'html,body{background:transparent!important}body>*:not(#cocoaModal):not(#cocoaSubModal):not(script){display:none!important}.modal-backdrop{display:none!important}#cocoaModal,#cocoaSubModal{background:transparent!important}';
+      d.head.appendChild(st);
+      function open() {
+        if (!w.SITE_MEMBER) return setTimeout(open, 100);
+        if (kind === 'join') w.SITE_MEMBER.openJoin(location.href); else w.SITE_MEMBER.openLogin(location.href);
+        timer = setInterval(function () {
+          var m = d.getElementById('cocoaModal'), on = m && m.offsetParent !== null || (m && getComputedStyle(m).display !== 'none');
+          if (on) { if (!seen) { seen = true; f.style.opacity = 1; } }
+          else if (seen) close();
+        }, 150);
+      }
+      open();
+    });
+    // 안전장치: 8초 안에 팝업이 안 뜨면(아임웹 업데이트 등) 예전처럼 아임웹 화면으로
+    setTimeout(function () { if (!seen && document.getElementById('bl-modal')) { close(); location.href = '/?mode=' + kind; } }, 8000);
+    document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { document.removeEventListener('keydown', esc); close(); } });
+  }
+
   // ── 아임웹 ──
   window.BL_PLATFORMS.imweb = {
     pages: pagesWith(slug),
@@ -85,6 +129,12 @@ window.BL_PLATFORMS = window.BL_PLATFORMS || {};
         for (var i = 0; i < l.length; i++) if (!root.contains(l[i])) l[i].disabled = true;
       }
       off(); window.addEventListener('load', off);
+      // 머리글 Login·Join us는 주소 이동 대신 팝업
+      root.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+        var m = (a.getAttribute('href') || '').match(/^\/\?mode=(login|join)$/); if (!m) return;
+        e.preventDefault(); e.stopPropagation(); imwebModal(m[1]);
+      }, true);
     }
   };
 
