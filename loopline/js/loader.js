@@ -13,7 +13,7 @@
   function ready() { html.classList.add('bl-ready'); }
   setTimeout(ready, 5000); // 무슨 일이 있어도 5초 뒤엔 화면을 보여줌
   function q(u) { return V ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'v=' + V : u; }
-  function get(path) { return fetch(q(B + '/' + path), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(path + ' ' + r.status); return r.text(); }); }
+  function get(path) { return fetch(q(B + '/' + path), V ? {} : { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(path + ' ' + r.status); return r.text(); }); }
   function addScript(src) {
     return new Promise(function (ok) {
       var s = document.createElement('script'); s.src = src; s.onload = s.onerror = function () { ok(); }; document.body.appendChild(s);
@@ -25,6 +25,11 @@
       l.onload = l.onerror = function () { ok(); }; document.head.appendChild(l); setTimeout(ok, 3000);
     });
   }
+  var preloaded = {};
+  function preload(j) {
+    if (preloaded[j] || (/\/jquery-[\d.]+(\.min)?\.js/.test(j) && window.jQuery)) return; preloaded[j] = 1;
+    var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = q(B + '/' + j); document.head.appendChild(l);
+  }
   function addStyle(text) { var s = document.createElement('style'); s.setAttribute('data-bl', ''); s.textContent = abs(text); document.head.appendChild(s); }
   // 상대 주소(assets/·css/·js/)를 파일 보관 장소 주소로
   function abs(s) {
@@ -33,6 +38,9 @@
       .replace(/(,\s*)(?=assets\/[^ ]+ \d+[wx])/g, '$1' + B + '/');
   }
 
+  // 속도(2026-12-18): 페이지 내용·머리글·바닥글을 platforms.js와 동시에 받고, JS 파일은 받자마자 미리 받기 시작
+  var partsP = Promise.all([get('parts/' + page + '.json'), get('parts/header.html'), get('parts/footer.html')]);
+  partsP.then(function (r) { try { JSON.parse(r[0]).js.forEach(function (j) { preload(j); }); } catch (e) {} }, function () {});
   addScript(q(B + '/js/platforms.js')).then(function () {
     var P = (window.BL_PLATFORMS || {})[plat] || {};
     window.BL_LINK = P.links || {};
@@ -40,7 +48,7 @@
     var prod = (P.products || {})[page];
     window.BL_SHOP = prod && P.shop ? function (kind, size, qty) { return P.shop(kind, prod, size, qty); } : null;
     if (P.skip && P.skip(root)) { ready(); return; }
-    return Promise.all([get('parts/' + page + '.json'), get('parts/header.html'), get('parts/footer.html')]).then(function (r) {
+    return partsP.then(function (r) {
       var d = JSON.parse(r[0]);
       var wait = [];
       d.styles.forEach(function (s) { if (s.css) wait.push(addCss(q(B + '/' + s.css), s.media)); else addStyle(s.style); });
@@ -67,13 +75,17 @@
     var past = document.readyState !== 'loading', loaded = document.readyState === 'complete', onl = window.onload;
     document.addEventListener = function (t, f, o) { if (t === 'DOMContentLoaded' && past) return dcl.push(f); return dA.call(this, t, f, o); };
     window.addEventListener = function (t, f, o) { if (t === 'DOMContentLoaded' && past) return dcl.push(f); if (t === 'load' && loaded) return load.push(f); return wA.call(this, t, f, o); };
-    var chain = Promise.resolve();
+    // 모두 한꺼번에 받되 실행은 적힌 순서대로(async=false)
+    var all = [];
     list.forEach(function (j) {
       // jQuery는 쇼핑몰에 이미 있으면 다시 불러오지 않음(덮어쓰면 쇼핑몰 기능이 꼬임)
       if (/\/jquery-[\d.]+(\.min)?\.js/.test(j) && window.jQuery) return;
-      chain = chain.then(function () { return addScript(q(B + '/' + j)); });
+      all.push(new Promise(function (ok) {
+        var s = document.createElement('script'); s.src = q(B + '/' + j); s.async = false;
+        s.onload = s.onerror = function () { ok(); }; document.body.appendChild(s);
+      }));
     });
-    return chain.then(function () {
+    return Promise.all(all).then(function () {
       document.addEventListener = dA; window.addEventListener = wA;
       var ev = new Event('DOMContentLoaded');
       dcl.forEach(function (f) { try { f.call(document, ev); } catch (e) { console.error(e); } });
