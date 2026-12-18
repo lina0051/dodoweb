@@ -7,7 +7,7 @@
   var root = document.getElementById('bl-imweb'); if (!root) return;
   var me = document.currentScript && document.currentScript.src;
   var B = (me || '').replace(/\/js\/loader\.js.*$/, '');
-  var V = ((me || '').match(/[?&]v=([^&]+)/) || [])[1] || '';
+  var V = ((me || '').match(/[?&][vt]=([^&]+)/) || [])[1] || '';  // 코드 상자의 ?v= 또는 블록의 ?t=(10분 단위) — 나머지 파일도 같은 값으로 새로 받음
   var page = root.getAttribute('data-page') || 'main', plat = root.getAttribute('data-platform') || 'imweb';
   var html = document.documentElement;
   function ready() { html.classList.add('bl-ready'); }
