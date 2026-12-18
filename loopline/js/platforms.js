@@ -52,6 +52,7 @@ window.BL_PLATFORMS = window.BL_PLATFORMS || {};
       var st = d.createElement('style');
       st.textContent = 'html,body{background:transparent!important}body>*:not(#cocoaModal):not(#cocoaSubModal):not(script){display:none!important}.modal-backdrop{display:none!important}#cocoaModal,#cocoaSubModal{background:transparent!important}';
       d.head.appendChild(st);
+      d.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); }); // 팝업 안에서 누른 Esc
       function open() {
         if (!w.SITE_MEMBER) return setTimeout(open, 100);
         if (kind === 'join') w.SITE_MEMBER.openJoin(location.href); else w.SITE_MEMBER.openLogin(location.href);
