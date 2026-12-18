@@ -62,7 +62,24 @@
     for(var i=0;i<l.length;i++){ if(!root.contains(l[i])) l[i].disabled=true; }
   }
   off(); document.addEventListener('DOMContentLoaded',off); window.addEventListener('load',off);
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',whenCss); else whenCss();
+  // 9) 빠른 첫 화면(2026-12-18): 아임웹 자체 스크립트가 다 끝날 때(DOMContentLoaded, 보통 인터넷에서 약 9초)를 기다리지 않음.
+  //    위젯 스크립트가 등록하는 DOMContentLoaded를 모아 두었다가, 마지막 위젯 스크립트(mochimo-lift.js)가 BL_DONE()을 부르면 바로 실행하고 보여줌.
+  //    그 뒤 페이지가 다 열리기 전까지 새로 등록되는 것은 곧바로 실행. 실제 DOMContentLoaded가 오면 원래대로 되돌림
+  if(document.readyState==='loading'){
+    var dA=document.addEventListener, wA=window.addEventListener, early=false, held=[];
+    var hook=function(orig){ return function(t,f,o){
+      if(t==='DOMContentLoaded' && document.readyState==='loading' && typeof f==='function'){
+        var ctx=this; if(early) setTimeout(function(){ try{f.call(ctx,new Event('DOMContentLoaded'));}catch(e){console.error(e);} },0); else held.push([ctx,f]); return;
+      }
+      return orig.call(this,t,f,o); }; };
+    document.addEventListener=hook(dA); window.addEventListener=hook(wA);
+    window.BL_DONE=function(){
+      if(early) return; early=true;
+      held.splice(0).forEach(function(h){ try{h[1].call(h[0],new Event('DOMContentLoaded'));}catch(e){console.error(e);} });
+      whenCss();
+    };
+    dA.call(document,'DOMContentLoaded',function(){ document.addEventListener=dA; window.addEventListener=wA; window.BL_DONE(); });
+  } else whenCss();
 
   // 8) 마이·장바구니를 현재 화면 위에
   function modal(kind){
