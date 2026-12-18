@@ -97,7 +97,7 @@
       }
       var st=d.createElement('style');
       st.textContent=cart
-        ? 'header#doz_header_wrap,footer#doz_footer_wrap,#mobile_slide_menu_wrap,#site_alarm_slidemenu_container,#doz_header,div[role="alert"]:has(a._free_banner){display:none!important}body{padding:0!important}'
+        ? 'header#doz_header_wrap,footer#doz_footer_wrap,#mobile_slide_menu_wrap,#site_alarm_slidemenu_container,#doz_header{display:none!important}div[role="alert"]:has(a._free_banner):not(#_x1):not(#_x2):not(#_x3){display:none!important}body{padding:0!important}'
         : 'html,body{background:transparent!important}body>*:not(#cocoaModal):not(#cocoaSubModal):not(script){display:none!important}.modal-backdrop{display:none!important}#cocoaModal,#cocoaSubModal{background:transparent!important}';
       d.head.appendChild(st);
       d.addEventListener('keydown',esc);
