@@ -46,7 +46,8 @@ window.BL_PLATFORMS = window.BL_PLATFORMS || {};
 
   // ── 식스샵(blaire 상점에서 확인한 주소) ──
   window.BL_PLATFORMS.sixshop = {
-    pages: pagesWith(slug),
+    // 식스샵은 /qna 주소를 못 써서 Q&A만 /qa
+    pages: pagesWith(function (f) { return f === 'qna' ? '/qa' : slug(f); }),
     original: originalBy({ login: '/my-page/orders', join: '/auth/signup', cart: '/cart', policy: '/terms/policy', privacy: '/terms/privacy' }),
     links: { shop: '/shop', cart: '/cart' },
     css: [],
