@@ -50,12 +50,33 @@ window.BL_PLATFORMS = window.BL_PLATFORMS || {};
     pages: pagesWith(function (f) { return f === 'qna' ? '/qa' : slug(f); }),
     original: originalBy({ login: '/my-page/orders', join: '/auth/signup', cart: '/cart', policy: '/terms/policy', privacy: '/terms/privacy' }),
     links: { shop: '/shop', cart: '/cart' },
-    // 상세 페이지 → 식스샵에 등록한 실제 상품(2026-12-18 등록, /products/<slug>)
+    // 상세 페이지 → 식스샵에 등록한 실제 상품(2026-12-18 등록). v: 사이즈 → 세부 품목 ID(옵션 없는 상품은 FREE)
     products: {
-      'product-1': '/products/l2s8rzl9e5zu', 'product-2': '/products/8udru6tp3yaf',
-      'product-3': '/products/daywvxvrvfjy', 'product-4': '/products/hemcc9nm23q8',
-      'product-5': '/products/2wq3hbgua4hy', 'product-6': '/products/nhzefejga8ln',
-      'product-7': '/products/puy8aqnkf5gg', 'product-8': '/products/lt47je29zane'
+      'product-1': { id: 'L2S8RZL9E5ZU', v: { FREE: 'CF3TF5ZNPRTW' } },
+      'product-2': { id: '8UDRU6TP3YAF', v: { S: '67FVDH2RKMDF', M: 'VH597ZRSD2E9', L: '6SH8XYUS4DRC' } },
+      'product-3': { id: 'DAYWVXVRVFJY', v: { FREE: '6B3JRYTR874Z' } },
+      'product-4': { id: 'HEMCC9NM23Q8', v: { S: 'AYLMZTSXYE4W', M: 'APG9GHWBY6XR', L: 'TJNLW9859VSN' } },
+      'product-5': { id: '2WQ3HBGUA4HY', v: { FREE: '8QS5ZSUZC5YD' } },
+      'product-6': { id: 'NHZEFEJGA8LN', v: { S: 'RE89N9R7SYNB', M: 'LS9GTSB9B95Q', L: 'U89MZZ59EYJE' } },
+      'product-7': { id: 'PUY8AQNKF5GG', v: { FREE: 'PCJ8HP93T2TE' } },
+      'product-8': { id: 'LT47JE29ZANE', v: { S: 'UK56E8QK26KQ', M: 'USYWZ66LX448' } }
+    },
+    // 식스샵 상품 화면의 버튼과 같은 동작
+    //  장바구니: 비회원 장바구니에 담기(POST /website/guest/cart/items, 쿠키 sid)
+    //  바로구매: 주문서에 넘길 상품을 sessionStorage 'checkout-entry'에 넣고 /checkout으로
+    //  관심: 식스샵 상품 화면엔 관심 버튼이 없어서 상품 화면으로
+    shop: function (kind, p, size, qty) {
+      var item = { product: p.id, variant: p.v[size] || p.v.FREE, quantity: qty, shippingMethod: 'W27NUP2UBC3G' };
+      if (kind === 'wish') { location.href = '/products/' + p.id.toLowerCase(); return Promise.resolve(); }
+      if (kind === 'buy') {
+        sessionStorage.setItem('checkout-entry', JSON.stringify({ from: 'immediate', items: [item] }));
+        location.href = '/checkout'; return Promise.resolve();
+      }
+      var sid = (document.cookie.match(/(?:^|;\s*)sid=([^;]+)/) || [])[1] || '';
+      return fetch('https://sf-gateway.sixshop.io/website/guest/cart/items', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', originUrl: location.host, sid: decodeURIComponent(sid) },
+        body: JSON.stringify({ items: [item] })
+      }).then(function (r) { if (!r.ok) throw new Error('cart ' + r.status); return { msg: '장바구니에 담았어요.', link: ['/cart', '보러가기'] }; });
     },
     css: [],
     // 하단 띠배너("이 사이트는 식스샵 프로로 제작되었습니다", a#adBanner) 숨김
