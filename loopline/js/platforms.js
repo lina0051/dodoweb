@@ -30,6 +30,50 @@ window.BL_PLATFORMS = window.BL_PLATFORMS || {};
     original: originalBy({ login: '/?mode=login', join: '/?mode=join', cart: '/shop_cart', policy: '/?mode=policy', privacy: '/?mode=privacy' }),
     links: { shop: '/shop', cart: '/shop_cart' },
     css: ['css/imweb.css?v=a4466f54'],
+    // 아임웹 관리자 > 쇼핑 > 상품의 상품 번호(2026-12-18 등록)
+    products: { 'product-1': { idx: 3 }, 'product-2': { idx: 4 }, 'product-3': { idx: 5 }, 'product-4': { idx: 6 },
+      'product-5': { idx: 7 }, 'product-6': { idx: 8 }, 'product-7': { idx: 9 }, 'product-8': { idx: 10 } },
+    // 아임웹 상품 화면의 장바구니(add_cart.cm)·구매하기(OMS_add_order.cm)와 같은 요청. 안 되면 아임웹 상품 화면으로
+    shop: function (kind, p, size, qty) {
+      var view = '/shop_view/?idx=' + p.idx;
+      if (kind === 'wish') { location.href = view; return Promise.resolve(); }
+      function post(u, body) {
+        return fetch(u, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'X-Requested-With': 'XMLHttpRequest' }, body: body })
+          .then(function (r) { return r.json(); });
+      }
+      function flat(o, pre, out) {
+        Object.keys(o).forEach(function (k) {
+          var v = o[k], key = pre ? pre + '[' + k + ']' : k;
+          if (v && typeof v === 'object') flat(v, key, out); else out.push(encodeURIComponent(key) + '=' + encodeURIComponent(v == null ? '' : v));
+        });
+        return out;
+      }
+      var base = { prodIdx: p.idx, deliv_type: 'parcel', deliv_pay_type: 'price', deliv_country: 'KR', shipping_template_code: 'T2026121860305c33cb750' };
+      // 사이즈 옵션이 있는 상품은 아임웹에서 옵션 코드를 받아와 고른 사이즈로 채움
+      var opt = post('/shop/load_option.cm', 'type=prod&prod_idx=' + p.idx).then(function (j) {
+        var re = /selectRequireOption\('prod',\s*\d+,\s*'([^']+)',\s*'([^']+)',\s*'([^']*)'/g, m, hit = null, any = false;
+        while ((m = re.exec((j && j.option_html) || ''))) { any = true; if (m[3] === size) hit = m; }
+        if (!any) return null;
+        if (!hit) throw new Error('size');
+        var b = flat({ prod_idx: p.idx, options: [{ value_type: 'SELECT', option_code: hit[1], value_code: hit[2], value_name: hit[3] }], require: 'Y', count: qty, idx: 0, skip_quantity_validation: 'false' }, '', []).join('&');
+        return post('/shop/select_option.cm', b).then(function (s) { var o = s.selected_option; o.count = qty; return o; });
+      });
+      return opt.then(function (o) {
+        var f = {}; Object.keys(base).forEach(function (k) { f[k] = base[k]; });
+        if (o) { f.options = [o]; f.orderCount = 0; } else f.orderCount = qty;
+        if (kind === 'buy') {
+          f.backurl = location.href; f.type = 'normal'; f.is_gift_buy = 'false';
+          if (f.options) { f.optDataList = f.options; delete f.options; } // 구매하기는 옵션 이름이 optDataList
+          return post('/shop/oms/OMS_add_order.cm', flat(f, '', []).join('&')).then(function (r) {
+            location.href = r && r.code === 0 && r.back_url_base64 ? atob(r.back_url_base64) : view;
+          });
+        }
+        return post('/shop/add_cart.cm', flat(f, '', []).join('&')).then(function (r) {
+          if (!r || r.msg !== 'SUCCESS') throw new Error('cart');
+          return { msg: '장바구니에 담았어요.', link: ['/shop_cart', '보러가기'] };
+        });
+      })['catch'](function () { location.href = view; });
+    },
     // ?mode=(로그인·회원가입·약관)는 아임웹 화면을 그대로 보여줌
     skip: function (root) { if (!framed() && /[?&]mode=/.test(location.search)) { root.style.display = 'none'; return true; } },
     place: function (root) {
