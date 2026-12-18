@@ -1,0 +1,10 @@
+.xans-layout-logotop .ll-logo{font-size:22px!important}
+#skipNavigation{position:absolute;width:0;height:0;overflow:hidden}
+.ec-base-product ul.prdList.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ec-base-product .icon{display:none}
+.ec-base-product>.title{position:relative;padding:15px 10px;margin:0;border:0}
+.ec-base-product>.title h2{font-size:16px;font-weight:600;line-height:1.15;color:#000;font-family:Manrope,sans-serif;margin:0;padding:0;text-align:left}
+.ec-base-product>.title .all-bt{position:absolute;right:10px;top:15px}
+.ec-base-product>.title .all-bt a{font-size:13px;font-weight:800;font-family:Manrope,sans-serif;color:#000}
+.ec-base-product .grid4 li .name,.ec-base-product .grid4 li .name a{font-size:13px}
+.ec-base-product .name a>span{font-size:13px!important;color:#1b1b1b!important}

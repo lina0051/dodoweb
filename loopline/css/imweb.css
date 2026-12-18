@@ -1,0 +1,8 @@
+/* LOOPLINE 아임웹 코드 위젯용(방문 화면): 아임웹 기본 요소를 가리고 원래 페이지처럼 보이게 */
+html.bl-live body{margin:0 !important;padding:0 !important;background:#fff;}
+html.bl-live body > *:not(#bl-imweb):not(script):not(style):not(link):not(dialog){display:none !important;}
+#bl-imweb{display:block;width:100%;}
+/* 아임웹 기본 바닥글·무료 띠배너 숨김(공통 지침) */
+footer#doz_footer_wrap{display:none !important;}
+div[role="alert"]:has(a._free_banner):not(#_x1):not(#_x2):not(#_x3){display:none !important;}
+body:has(a._free_banner){padding-bottom:0 !important;}
