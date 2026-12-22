@@ -1086,9 +1086,6 @@ background: radial-gradient(ellipse at 100% 0%, #FFB27A 0%, rgba(255,178,122,0) 
 .ai_coupon_sect .cp_max{align-self: flex-end; font-size: 3rem; font-weight: 600;}
 .ai_coupon_sect .cp_btn{display: inline-block; margin-top: 6rem; padding: 2.2rem 8rem; border-radius: 10rem; background: var(--black); color: #fff; font-size: var(--p1); font-weight: 700; text-align: center; transition: background-color 0.4s ease;}
 .ai_coupon_sect .cp_btn:hover{background: var(--point01);}
-.ai_coupon_sect .cp_notes{display: flex; flex-direction: column; gap: 0.6rem; margin-top: 4rem; text-align: center;}
-.ai_coupon_sect .cp_notes li{font-size: var(--p2); line-height: 1.5; color: #8A8D96;}
-.ai_coupon_sect .cp_notes li::before{content: "· ";}
 @media (max-width: 1365px){.ai_coupon_sect .cp_pct{font-size: 7.4rem;}
 .ai_coupon_sect .cp_max{font-size: 2.4rem;}}
 @media (max-width: 767px){.ai_coupon_sect .cp_list{grid-template-columns: 1fr; gap: 3rem;}
