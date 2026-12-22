@@ -1356,3 +1356,4 @@ background: radial-gradient(ellipse at 100% 0%, #FFB27A 0%, rgba(255,178,122,0) 
 @media (max-width: 767px){.ai_kv_sect{height: min(560px, 72svh); min-height: 440px;}
 .ai_kv_sect .bg_box img{object-fit: cover; object-position: 50% 50%;}}
 .ai_faq_sect{background-color: var(--black);}
+body:has(.ai_faq_sect) #footer::before{content: ""; position: absolute; left: 0; right: 0; top: 0; height: 26rem; z-index: 1; pointer-events: none; background: linear-gradient(180deg, var(--black) 0%, rgba(26,26,28,0.85) 35%, rgba(26,26,28,0) 100%);}
