@@ -4,7 +4,7 @@ window.BL_PLATFORMS = window.BL_PLATFORMS || {};
   function framed() { try { return window.self !== window.top; } catch (e) { return true; } }
   // 같은 사이트 안의 틀(아임웹 에디터)만 편집 화면으로 봄
   function editorFrame() { if (!framed()) return false; try { return window.parent.location.host === location.host; } catch (e) { return false; } }
-  var shopPages = { 'index.html': '/', 'lectures.html': '/lectures', 'lecture.html': '/lecture', 'reviews.html': '/reviews', 'notice.html': '/notice', 'contact.html': '/contact' };
+  var shopPages = { 'index.html': '/', 'lectures.html': '/lectures', 'lecture.html': '/lecture', 'reviews.html': '/review', 'notice.html': '/notice', 'contact.html': '/contact' };
 
   window.BL_PLATFORMS.imweb = {
     pages: shopPages,
@@ -28,7 +28,12 @@ window.BL_PLATFORMS = window.BL_PLATFORMS || {};
     place: function () {
       if (document.getElementById('bl-hide-sx')) return;
       var st = document.createElement('style'); st.id = 'bl-hide-sx'; st.setAttribute('data-bl', '');
-      st.textContent = '#adBanner{display:none!important}';
+      // 식스샵 기본 본문(#__next)이 푸터 아래 화면 높이만큼 빈 공간을 만들고, 위쪽 여백이 생기지 않게 0으로 고정
+      st.textContent = '#adBanner{display:none!important}' +
+        '#__next{display:none!important}' +
+        'html,body{margin:0!important;padding:0!important}' +
+        '#bl-imweb{margin:0!important;padding:0!important}' +
+        '#bl-imweb .header{top:0!important;margin-top:0!important}';
       document.head.appendChild(st);
     }
   };
