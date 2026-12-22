@@ -346,15 +346,15 @@
 ;
 window.LECTURE_PAY_URL = '#';
 window.LECTURE_PAY_MAP = {
-  1: 'https://aitech-shop.sixshop.site/products/S8URE5SX24JV',
-  2: 'https://aitech-shop.sixshop.site/products/AM7737CK93WW',
-  3: 'https://aitech-shop.sixshop.site/products/XVVA8FQQEJW5',
-  4: 'https://aitech-shop.sixshop.site/products/FBHBWQ5642HH',
-  5: 'https://aitech-shop.sixshop.site/products/E2DUNQ7RWTXU',
-  6: 'https://aitech-shop.sixshop.site/products/7RYEYHYSWJAM',
-  7: 'https://aitech-shop.sixshop.site/products/9J23MEFRFY3H',
-  8: 'https://aitech-shop.sixshop.site/products/7GZ4SMKXB4QJ',
-  9: 'https://aitech-shop.sixshop.site/products/Q52HKWN4KZLC',
+  1: 'https://aitech-shop.sixshop.site/auth/login?referer=%2Fproducts%2FS8URE5SX24JV',
+  2: 'https://aitech-shop.sixshop.site/auth/login?referer=%2Fproducts%2FAM7737CK93WW',
+  3: 'https://aitech-shop.sixshop.site/auth/login?referer=%2Fproducts%2FXVVA8FQQEJW5',
+  4: 'https://aitech-shop.sixshop.site/auth/login?referer=%2Fproducts%2FFBHBWQ5642HH',
+  5: 'https://aitech-shop.sixshop.site/auth/login?referer=%2Fproducts%2FE2DUNQ7RWTXU',
+  6: 'https://aitech-shop.sixshop.site/auth/login?referer=%2Fproducts%2F7RYEYHYSWJAM',
+  7: 'https://aitech-shop.sixshop.site/auth/login?referer=%2Fproducts%2F9J23MEFRFY3H',
+  8: 'https://aitech-shop.sixshop.site/auth/login?referer=%2Fproducts%2F7GZ4SMKXB4QJ',
+  9: 'https://aitech-shop.sixshop.site/auth/login?referer=%2Fproducts%2FQ52HKWN4KZLC',
 };
 window.LECTURES = [
   { id: 1, photo: (window.BL_BASE||'')+'assets/img/site/teacher-1.webp', img: 'workshop-1.webp', cat: '콘텐츠', mode: '온라인', weeks: 4, title: 'AI 쇼츠 수익화 실전 강의', sub: '대본부터 편집까지 AI로 한 번에, 4주 만에 첫 광고 수익까지',
