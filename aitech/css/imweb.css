@@ -1,0 +1,4 @@
+/* 아임웹: 방문 화면에서는 우리 화면만 보이게(쇼핑몰 기본 요소·무료 띠배너 숨김) */
+html.bl-live body{margin:0!important;padding:0!important}
+html.bl-live body>*:not(#bl-imweb):not(dialog):not(script):not(style):not(link):not(#_x1):not(#_x2){display:none!important}
+html.bl-live div[role="alert"]:has(a._free_banner):not(#_x1):not(#_x2):not(#_x3){display:none!important}
