@@ -345,6 +345,17 @@
 
 ;
 window.LECTURE_PAY_URL = '#';
+window.LECTURE_PAY_MAP = {
+  1: 'https://aitech-shop.sixshop.site/products/S8URE5SX24JV',
+  2: 'https://aitech-shop.sixshop.site/products/AM7737CK93WW',
+  3: 'https://aitech-shop.sixshop.site/products/XVVA8FQQEJW5',
+  4: 'https://aitech-shop.sixshop.site/products/FBHBWQ5642HH',
+  5: 'https://aitech-shop.sixshop.site/products/E2DUNQ7RWTXU',
+  6: 'https://aitech-shop.sixshop.site/products/7RYEYHYSWJAM',
+  7: 'https://aitech-shop.sixshop.site/products/9J23MEFRFY3H',
+  8: 'https://aitech-shop.sixshop.site/products/7GZ4SMKXB4QJ',
+  9: 'https://aitech-shop.sixshop.site/products/Q52HKWN4KZLC',
+};
 window.LECTURES = [
   { id: 1, photo: (window.BL_BASE||'')+'assets/img/site/teacher-1.webp', img: 'workshop-1.webp', cat: '콘텐츠', mode: '온라인', weeks: 4, title: 'AI 쇼츠 수익화 실전 강의', sub: '대본부터 편집까지 AI로 한 번에, 4주 만에 첫 광고 수익까지',
     hook: '카메라 앞에 서지 않아도, 쇼츠 채널은 돈이 됩니다', lead: '주제 선정, 대본, 음성, 편집, 업로드까지 AI로 자동화해 하루 1시간으로 운영하는 쇼츠 채널 노하우를 알려드립니다.',
@@ -487,7 +498,7 @@ window.LECTURES = [
           '<p class="ld_price">' + won(c.price) + '</p>' +
           '<p class="ld_orig"><s>' + won(c.orig) + '</s><b>' + pct + '% 할인</b></p>' +
           (c.tag ? '<p class="ld_stag">' + c.tag + '</p>' : '') +
-          '<a href="' + (c.pay || window.LECTURE_PAY_URL || '#') + '" class="ld_apply">수강 신청하기</a>' +
+          '<a href="' + (c.pay || (window.LECTURE_PAY_MAP || {})[c.id] || window.LECTURE_PAY_URL || '#') + '" class="ld_apply">수강 결제하기</a>' +
           '<div class="ld_sub2"><button type="button" class="ld_share">공유하기</button><a href="./contact.html">문의하기</a></div>' +
           '<div class="ld_sum"><p class="ld_sumt">' + c.title + '</p><ul>' +
             '<li><i class="cal"></i>' + c.date + ' 시작</li><li><i class="clk"></i>' + c.time + '</li><li><i class="usr"></i>' + c.seats + '</li><li><i class="pin"></i>' + c.place + '</li>' +
