@@ -1356,8 +1356,5 @@ background: radial-gradient(ellipse at 100% 0%, #FFB27A 0%, rgba(255,178,122,0) 
 @media (max-width: 767px){.ai_kv_sect{height: min(560px, 72svh); min-height: 440px;}
 .ai_kv_sect .bg_box img{object-fit: cover; object-position: 50% 50%;}}
 .ai_faq_sect{background-color: var(--black);}
-.ai_faq_sect{overflow: hidden;}
-.ai_faq_sect > *{position: relative; z-index: 1;}
-.ai_faq_sect::after{content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 75%; z-index: 0; pointer-events: none;
-background: linear-gradient(90deg, rgb(89,41,21) 0%, rgb(160,78,34) 28%, rgb(197,111,52) 52%, rgb(195,103,45) 76%, rgb(172,73,30) 100%);
--webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 70%, #000 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 70%, #000 100%);}
+body:has(.ai_faq_sect) #footer::before{content: ""; position: absolute; left: 0; right: 0; top: 0; height: 44rem; z-index: 1; pointer-events: none;
+background: linear-gradient(180deg, #1a1a1c 0%, rgba(26,26,28,0.987) 8%, rgba(26,26,28,0.95) 16%, rgba(26,26,28,0.88) 25%, rgba(26,26,28,0.77) 35%, rgba(26,26,28,0.62) 45%, rgba(26,26,28,0.45) 56%, rgba(26,26,28,0.3) 67%, rgba(26,26,28,0.16) 78%, rgba(26,26,28,0.06) 89%, rgba(26,26,28,0) 100%);}

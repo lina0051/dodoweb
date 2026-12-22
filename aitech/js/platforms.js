@@ -24,13 +24,13 @@ window.BL_PLATFORMS = window.BL_PLATFORMS || {};
 
   window.BL_PLATFORMS.sixshop = {
     pages: shopPages,
-    // 하단 띠배너(a#adBanner) 숨김
+    // 하단 띠배너(a#adBanner)는 그대로 보이게 둔다
     place: function () {
       if (document.getElementById('bl-hide-sx')) return;
       var st = document.createElement('style'); st.id = 'bl-hide-sx'; st.setAttribute('data-bl', '');
       // 식스샵 기본 본문(#__next)이 푸터 아래 화면 높이만큼 빈 공간을 만들고, 위쪽 여백이 생기지 않게 0으로 고정
-      st.textContent = '#adBanner{display:none!important}' +
-        '#__next{display:none!important}' +
+      st.textContent = '#__next,#__next>main{min-height:0!important;height:0!important;overflow:visible!important;margin:0!important;padding:0!important}' +
+        '#__next>main>*:not(#adBanner){display:none!important}' +
         'html,body{margin:0!important;padding:0!important}' +
         '#bl-imweb{margin:0!important;padding:0!important}' +
         '#bl-imweb .header{top:0!important;margin-top:0!important}';
