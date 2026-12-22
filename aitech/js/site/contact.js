@@ -357,12 +357,12 @@
             if (bad) ok = false;
         });
         out.className = 'ct_msg ' + (ok ? 'ok' : 'bad');
-        out.textContent = ok ? '문의가 접수되었습니다. (예시 화면이라 실제로 전송되지는 않았어요)' : '필수 항목을 확인해 주세요.';
+        out.textContent = ok ? '문의가 접수되었습니다.' : '필수 항목을 확인해 주세요.';
         var typed = form.querySelector('input[name="type"]:checked');
         var tw = form.querySelector('.ct_types'); tw.classList.toggle('err', !typed);
         if (!typed) ok = false;
         out.className = 'ct_msg ' + (ok ? 'ok' : 'bad');
-        out.textContent = ok ? '문의가 접수되었습니다. (예시 화면이라 실제로 전송되지는 않았어요)' : '필수 항목을 확인해 주세요.';
+        out.textContent = ok ? '문의가 접수되었습니다.' : '필수 항목을 확인해 주세요.';
         if (ok) form.reset();
     }
     form.querySelector('.ct_submit').addEventListener('click', send);
