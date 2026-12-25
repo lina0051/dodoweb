@@ -28,7 +28,7 @@
   function abs(s) {
     return s.replace(/(=["'])(?:\.\/)?(?=(?:assets|css|js)\/)/g, '$1' + B + '/')
       .replace(/(url\((?:["']|&quot;|&#039;)?)(?:\.\/|\.\.\/)?(?=assets\/)/g, '$1' + B + '/')
-      .replace(/(,\s*)(?=assets\/[^ "]+ \d+[wx])/g, '$1' + B + '/');
+      .replace(/(,\s*)(?:\.\/)?(?=assets\/[^ "]+ \d+[wx])/g, '$1' + B + '/');
   }
   var partP = fetch(q(B + '/parts/' + page + '.json'), V ? {} : { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(page + ' ' + r.status); return r.json(); });
   addScript(q(B + '/js/platforms.js')).then(function () {
