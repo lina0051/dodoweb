@@ -1,0 +1,18 @@
+@font-face{font-family: 'Pretendard';
+	font-weight: 700;
+	font-display: swap;src:local('Pretendard Bold'),url("../assets/font/Pretendard-Bold-57a7a36fb.woff2") format("woff2")}
+@font-face{font-family: 'Pretendard';
+	font-weight: 600;
+	font-display: swap;src:local('Pretendard SemiBold'),url("../assets/font/Pretendard-SemiBold-3a2f385dc.woff2") format("woff2")}
+@font-face{font-family: 'Pretendard';
+	font-weight: 500;
+	font-display: swap;src:local('Pretendard Medium'),url("../assets/font/Pretendard-Medium-10b29f2c6.woff2") format("woff2")}
+@font-face{font-family: 'Pretendard';
+	font-weight: 400;
+	font-display: swap;src:local('Pretendard Regular'),url("../assets/font/Pretendard-Regular-7c4efebd0.woff2") format("woff2")}
+@font-face{font-family: 'Pretendard';
+	font-weight: 300;
+	font-display: swap;src:local('Pretendard Light'),url("../assets/font/Pretendard-Light-3d0901db0.woff2") format("woff2")}
+@font-face{font-family: 'Pretendard';
+	font-weight: 200;
+	font-display: swap;src:local('Pretendard ExtraLight'),url("../assets/font/Pretendard-ExtraLight-beac4d3b5.woff2") format("woff2")}

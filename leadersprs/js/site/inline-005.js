@@ -1,0 +1,3 @@
+
+					SR7.PMH ??={}; SR7.PMH["SR7_2_2"] = {cn:100,state:false,fn: function() { if (_tpt!==undefined && _tpt.prepareModuleHeight !== undefined) {  _tpt.prepareModuleHeight({id:"SR7_2_2",el:[956,956,559,600,550],type:'standard',shdw:'0',gh:[956,956,559,600,550],gw:[1240,1240,1024,778,480],vpt:['-100px&#039;,&#039;-100px&#039;,&#039;-100px&#039;,&#039;-100px&#039;,&#039;-100px'],size:{fullWidth:true, fullHeight:false},mh:'0',onh:0,onw:0,bg:{color:'{"orig":"transparent","type":"solid","string":"transparent"}'}});   SR7.PMH["SR7_2_2"].state=true;} else if(SR7.PMH["SR7_2_2"].cn-->0)	setTimeout( SR7.PMH["SR7_2_2"].fn,19);}};SR7.PMH["SR7_2_2" ].fn();
+				
